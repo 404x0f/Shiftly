@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException, status
 
 from src.core.dependencies import SessionDep
 from src.crud.user import user_crud
-from src.schemas.user import UserCreate
+from src.schemas.user import UserCreate, UserResponse, UserUpdate
 
 router = APIRouter(
     prefix='/user',
@@ -19,6 +19,28 @@ async def get_user_by_telegram_id(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="User not found",
             )
+    return user
+
+@router.patch(
+    "/{telegram_id}",
+    response_model=UserResponse,
+)
+async def edit_user(
+    telegram_id: int,
+    data: UserUpdate,
+    session: SessionDep,
+):
+    user = await user_crud.edit_user(
+        telegram_id=telegram_id,
+        user_data=data,
+        session=session,
+    )
+
+    if user is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="User not found",
+        )
     return user
 
 @router.post('/registration')
