@@ -34,6 +34,22 @@ class APIClient:
 
             return response.json()
 
+    async def edit_user(self, telegram_id: int, data: dict):
+        async with httpx.AsyncClient(
+        base_url=self.base_url,
+        ) as client:
+            response = await client.patch(
+                f"/api/v1/user/{telegram_id}",
+                json=data,
+            )
+
+            if response.status_code == 404:
+                return None
+
+            response.raise_for_status()
+
+            return response.json()
+
     async def create_shift(self, data: dict):
         async with httpx.AsyncClient(
             base_url=self.base_url,
