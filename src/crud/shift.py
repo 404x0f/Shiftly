@@ -2,8 +2,8 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from src.models.shift import Shift
 from src.crud.user import user_crud
+from src.models.shift import Shift
 from src.schemas.shift import ShiftCreate, ShiftResponse
 
 

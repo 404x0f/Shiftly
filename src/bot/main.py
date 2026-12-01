@@ -1,6 +1,6 @@
 import asyncio
 
-from src.bot.config import dp, bot
+from src.bot.config import bot, dp
 
 
 async def main():
