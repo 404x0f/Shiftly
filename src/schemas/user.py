@@ -5,6 +5,7 @@ class UserBase(BaseModel):
     telegram_id: int
     username: str
     hourly_rate: int
+    staff_name: str
 
 
 class UserCreate(UserBase):

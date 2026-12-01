@@ -17,6 +17,10 @@ class User(Base):
         String(255),
         nullable=False,
     )
+    staff_name: Mapped[str | None] = mapped_column(
+        String(255),
+        nullable=True,
+    )
     hourly_rate: Mapped[int | None] = mapped_column(
         Integer,
         nullable=True

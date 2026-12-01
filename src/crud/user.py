@@ -11,17 +11,6 @@ class CRUDUser:
         selectinload(User.shifts),
     )
 
-    async def get_user_id_by_telegram_id(
-        self,
-        telegram_id: int,
-        session: AsyncSession,
-    ) -> int | None:
-        result = await session.execute(
-            select(User.id)
-            .where(User.telegram_id == telegram_id)
-        )
-        return result.scalar_one_or_none()
-
     async def get_by_telegram_id_or_none(
         self,
         telegram_id: int,
@@ -39,13 +28,15 @@ class CRUDUser:
         telegram_id: int,
         username: str,
         hourly_rate: int,
+        staff_name: str,
         session: AsyncSession,
     ) -> UserResponse:
         """Создание нового пользователя."""
         user = User(
             telegram_id=telegram_id,
             username=username,
-            hourly_rate=hourly_rate
+            hourly_rate=hourly_rate,
+            staff_name=staff_name
         )
     
         session.add(user)

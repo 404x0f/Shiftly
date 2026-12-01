@@ -26,17 +26,12 @@ async def registration(
     data: UserCreate,
     session: SessionDep,
 ):
-    if await user_crud.get_by_telegram_id_or_none(data.telegram_id, session):
-        return {
-            'is_new': False,
-            'message': 'User already exists',
-        }
-    else:
-        await user_crud.create_user(data.telegram_id,
-                                    data.username,
-                                    data.hourly_rate,
-                                    session)
-        return {
-            'is_new': True,
-            'message': 'Registration successful',
-        }
+    await user_crud.create_user(data.telegram_id,
+                                data.username,
+                                data.hourly_rate,
+                                data.staff_name,
+                                session)
+    return {
+        'is_new': True,
+        'message': 'Registration successful',
+    }

@@ -18,10 +18,11 @@ class CRUDShift:
         session: AsyncSession,
     ) -> ShiftResponse:
         """Создание новой смены."""
+        user = await user_crud.get_by_telegram_id_or_none(
+            obj_in.telegram_id, session=session
+        )
         shift = Shift(
-            user_id = await user_crud.get_user_id_by_telegram_id(
-                obj_in.telegram_id, session=session
-            ),
+            user = user.id,
             date=obj_in.date,
             start_time=obj_in.start_time,
             end_time=obj_in.end_time

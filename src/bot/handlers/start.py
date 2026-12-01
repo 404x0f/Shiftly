@@ -56,8 +56,8 @@ async def cmd_start(message: Message, state: FSMContext) -> None:
     await message.answer(
         text=(
             f"Привет, {telegram_user.first_name}!\n\n"
-            "Давай зарегистрируемся.\n"
-            "Введи свою часовую оплату."
+            "Для регистрации необходимо\n"
+            "ввести свою часовую оплату."
         )
     )
 
@@ -69,11 +69,34 @@ async def process_hourly_rate(message: Message, state: FSMContext):
 
     hourly_rate = int(message.text)
 
+    await state.update_data(
+        hourly_rate=hourly_rate
+    )
+    await state.set_state(
+        RegistrationStates.waiting_staff_name
+    )
+
+    await message.answer(
+        text=(
+            f'Отлично, записали ставку — {hourly_rate} руб./ч.\n'
+            'Остался последний вопрос:\n'
+            'Под каким именем вы указаны в рабочем графике?'
+        )
+    )
+
+@router.message(RegistrationStates.waiting_staff_name)
+async def process_staff_name(message: Message, state: FSMContext):
+    if not message.text:
+        await message.answer('Пожалуйста, напишите.')
+        return    
+
+    staff_name = str(message.text)
+
     user_data = await state.get_data()
 
     data = {
         **user_data,
-        'hourly_rate': hourly_rate,
+        'staff_name': staff_name
     }
 
     try:
