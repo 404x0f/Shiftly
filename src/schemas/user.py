@@ -2,14 +2,13 @@ from pydantic import BaseModel, ConfigDict
 
 
 class UserBase(BaseModel):
-    telegram_id: int
-    username: str
     hourly_rate: int | None = None
     staff_name: str | None = None
 
 
 class UserCreate(UserBase):
-    pass
+    username: str
+    telegram_id: int
 
 
 class UserUpdate(UserBase):

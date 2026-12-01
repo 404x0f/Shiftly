@@ -30,18 +30,19 @@ async def edit_user(
     data: UserUpdate,
     session: SessionDep,
 ):
-    user = await user_crud.edit_user(
+    user = await user_crud.get_by_telegram_id_or_none(
         telegram_id=telegram_id,
-        user_data=data,
         session=session,
     )
 
-    if user is None:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="User not found",
-        )
-    return user
+    updated_user = await user_crud.update(
+        db_obj=user,
+        obj_in=data,
+        session=session,
+    )
+    await session.commit()
+
+    return updated_user
 
 @router.post('/registration')
 async def registration(
