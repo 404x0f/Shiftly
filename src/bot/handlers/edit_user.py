@@ -1,8 +1,9 @@
 import httpx
-from aiogram import F, Router
+from aiogram import F, Bot, Router
 from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, Message
 
+from src.bot.all_texts import BotTexts
 from src.bot.api.client import api_client
 from src.bot.keyboards.main_menu import get_main_menu
 from src.bot.states.edit_user import EditUserStates
@@ -43,12 +44,7 @@ async def edit_staff_name(
     )
 
     await callback.message.edit_text(
-        text=(
-            "✏️ Изменение имени в графике\n\n"
-            f"Текущее имя: {user['staff_name']}\n\n"
-            "📝 Введите новое имя, под которым Вы указаны "
-            "в рабочем графике."
-        ),
+        text=BotTexts.edit_staff_name(user['staff_name']),
     )
 
     await callback.answer()
@@ -87,11 +83,7 @@ async def edit_hourly_rate(
     )
 
     await callback.message.edit_text(
-        text=(
-            "💰 Изменение часовой ставки\n\n"
-            f"Текущая ставка: {user['hourly_rate']} ₽/час\n\n"
-            "📝 Введите новую часовую ставку числом."
-        ),
+        text=BotTexts.edit_hourly_rate(user['hourly_rate']),
     )
 
     await callback.answer()
@@ -105,9 +97,7 @@ async def process_staff_name(
     state: FSMContext,
 ) -> None:
     if not message.text or not message.text.strip():
-        await message.answer(
-            "⚠️ Пожалуйста, введите новое имя."
-        )
+        await message.answer(BotTexts.INVALID_NEW_STAFF_NAME)
         return
 
     staff_name = message.text.strip()
@@ -116,8 +106,8 @@ async def process_staff_name(
         message=message,
         state=state,
         data={"staff_name": staff_name},
-        success_text="Имя в графике успешно изменено!",
-        result_text=f"Новое имя: {staff_name}",
+        success_text=BotTexts.STAFF_NAME_UPDATED_SUCCESS,
+        result_text=BotTexts.STAFF_NAME_RESULT.format(staff_name=staff_name),
     )
 
 
@@ -129,25 +119,21 @@ async def process_hourly_rate(
     state: FSMContext,
 ) -> None:
     if not message.text or not message.text.isdigit():
-        await message.answer(
-            "⚠️ Введите часовую ставку целым положительным числом."
-        )
+        await message.answer(BotTexts.INVALID_HOURLY_RATE)
         return
 
     hourly_rate = int(message.text)
 
     if hourly_rate <= 0:
-        await message.answer(
-            "⚠️ Ставка должна быть больше нуля."
-        )
+        await message.answer(BotTexts.HOURLY_RATE_MUST_BE_POSITIVE)
         return
 
     await process_user_update(
         message=message,
         state=state,
         data={"hourly_rate": hourly_rate},
-        success_text="Часовая ставка успешно изменена!",
-        result_text=f"Новая ставка: {hourly_rate} ₽/час",
+        success_text=BotTexts.HOURLY_RATE_UPDATED_SUCCESS,
+        result_text=BotTexts.HOURLY_RATE_RESULT.format(hourly_rate=hourly_rate),
     )
 
 
@@ -167,21 +153,15 @@ async def process_user_update(
         )
 
     except httpx.HTTPStatusError:
-        await message.answer(
-            "⚠️ Не удалось сохранить изменения. Попробуйте позже."
-        )
+        await message.answer(BotTexts.SAVE_CHANGES_ERROR)
         return
 
     except httpx.RequestError:
-        await message.answer(
-            "🔌 Сервис временно недоступен. Попробуйте позже."
-        )
+        await message.answer(BotTexts.SERVICE_UNAVAILABLE)
         return
 
     if user is None:
-        await message.answer(
-            "⚠️ Пользователь не найден."
-        )
+        await message.answer(BotTexts.USER_NOT_FOUND)
         await state.clear()
         return
 
@@ -193,10 +173,7 @@ async def process_user_update(
     await message.bot.edit_message_text(
         chat_id=state_data["chat_id"],
         message_id=state_data["message_id"],
-        text=(
-            f"✅ {success_text}\n\n"
-            f"{result_text}\n\n"
-            "📋 Выберите нужный раздел:"
-        ),
+        text=BotTexts.PROFILE_UPDATE_RESULT.format(success_text=success_text,
+                                                   result_text=result_text),
         reply_markup=get_main_menu(),
     )
