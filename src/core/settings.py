@@ -16,6 +16,9 @@ class Settings(BaseSettings):
 
     telegram_bot_token: str
 
+    openai_api_key: str
+    openai_base_url: str
+
     @property
     def resolved_database_url(self) -> URL:
         if self.database_host:
