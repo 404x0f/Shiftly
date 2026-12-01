@@ -10,18 +10,22 @@ def get_main_menu() -> InlineKeyboardMarkup:
         callback_data="my_shifts",
     )
     builder.button(
-        text="➕ Создать смену",
+        text="➕ Добавить смену",
         callback_data="create_shift",
+    )
+    builder.button(
+        text="📊 Статистика",
+        callback_data="statistics",
+    )
+    builder.button(
+        text="👥 Друзья",
+        callback_data="friends",
     )
     builder.button(
         text="👤 Мой профиль",
         callback_data="my_profile",
     )
-    builder.button(
-        text="⚙️ Настройки",
-        callback_data="settings",
-    )
 
-    builder.adjust(2)
+    builder.adjust(2, 2, 1)
 
     return builder.as_markup()
