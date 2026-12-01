@@ -3,6 +3,7 @@ from aiogram.fsm.storage.memory import MemoryStorage
 
 from src.bot.handlers import (
     back_to_menu_router,
+    create_shift_router,
     edit_user_router,
     my_profile_router,
     start_router,
@@ -16,3 +17,4 @@ dp.include_router(start_router)
 dp.include_router(my_profile_router)
 dp.include_router(back_to_menu_router)
 dp.include_router(edit_user_router)
+dp.include_router(create_shift_router)

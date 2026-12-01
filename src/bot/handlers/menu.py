@@ -13,14 +13,6 @@ async def my_shifts(callback: CallbackQuery):
     )
 
 
-@router.callback_query(F.data == "create_shift")
-async def create_shift(callback: CallbackQuery):
-    await callback.answer()
-
-    await callback.message.answer(
-        "Давай создадим новую смену."
-    )
-
 @router.callback_query(F.data == "settings")
 async def settings(callback: CallbackQuery):
     await callback.answer()
