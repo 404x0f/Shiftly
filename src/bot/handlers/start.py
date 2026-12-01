@@ -24,21 +24,21 @@ async def cmd_start(message: Message, state: FSMContext) -> None:
         user = await api_client.get_user(telegram_user.id)
     except httpx.HTTPStatusError as exc:
         await message.answer(
-            f"Ошибка API: {exc.response.status_code}"
+            f"⚠️ Ошибка API: {exc.response.status_code}"
         )
         return
 
     except httpx.RequestError:
         await message.answer(
-            "Сервис временно недоступен. Попробуй позже."
+            "🔌 Сервис временно недоступен. Попробуй позже."
         )
         return
 
     if user is not None:
         await message.answer(
             text=(
-                f"С возвращением, {telegram_user.first_name}!\n"
-                "Выбери действие:"
+                f"👋 С возвращением, {telegram_user.first_name}!\n"
+                "📋 Выбери действие:"
             ),
             reply_markup=get_main_menu(),
         )
@@ -55,7 +55,7 @@ async def cmd_start(message: Message, state: FSMContext) -> None:
 
     await message.answer(
         text=(
-            f"Привет, {telegram_user.first_name}!\n\n"
+            f"👋 Привет, {telegram_user.first_name}!\n\n"
             "Для регистрации необходимо\n"
             "ввести свою часовую оплату."
         )
@@ -64,7 +64,7 @@ async def cmd_start(message: Message, state: FSMContext) -> None:
 @router.message(RegistrationStates.waiting_for_hourly_rate)
 async def process_hourly_rate(message: Message, state: FSMContext):
     if not message.text or not message.text.isdigit():
-        await message.answer('Пожалуйста, числом.')
+        await message.answer('⚠️ Пожалуйста, числом.')
         return
 
     hourly_rate = int(message.text)
@@ -78,7 +78,7 @@ async def process_hourly_rate(message: Message, state: FSMContext):
 
     await message.answer(
         text=(
-            f'Отлично, записали ставку — {hourly_rate} руб./ч.\n'
+            f'✅ Отлично, записали ставку — {hourly_rate} руб./ч.\n'
             'Остался последний вопрос:\n'
             'Под каким именем вы указаны в рабочем графике?'
         )
@@ -87,7 +87,7 @@ async def process_hourly_rate(message: Message, state: FSMContext):
 @router.message(RegistrationStates.waiting_staff_name)
 async def process_staff_name(message: Message, state: FSMContext):
     if not message.text:
-        await message.answer('Пожалуйста, напишите.')
+        await message.answer('⚠️ Пожалуйста, напишите.')
         return    
 
     staff_name = str(message.text)
@@ -104,13 +104,13 @@ async def process_staff_name(message: Message, state: FSMContext):
 
     except httpx.HTTPStatusError as exc:
         await message.answer(
-            f"Ошибка регистрации: {exc.response.status_code}"
+            f"⚠️ Ошибка регистрации: {exc.response.status_code}"
         )
         return
 
     except httpx.RequestError:
         await message.answer(
-            "Сервис временно недоступен. Попробуй позже."
+            "🔌 Сервис временно недоступен. Попробуй позже."
         )
         return
 
@@ -118,8 +118,8 @@ async def process_staff_name(message: Message, state: FSMContext):
 
     await message.answer(
         text=(
-            "Регистрация успешно завершена!\n"
-            "Добро пожаловать в Shiftly."
+            "✅ Регистрация успешно завершена!\n"
+            "🎉 Добро пожаловать в Shiftly."
         ),
         reply_markup=get_main_menu(),
     )

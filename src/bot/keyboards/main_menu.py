@@ -6,19 +6,19 @@ def get_main_menu() -> InlineKeyboardMarkup:
     builder = InlineKeyboardBuilder()
 
     builder.button(
-        text="Мои смены",
+        text="📅 Мои смены",
         callback_data="my_shifts",
     )
     builder.button(
-        text="Создать смену",
+        text="➕ Создать смену",
         callback_data="create_shift",
     )
     builder.button(
-        text="Мой профиль",
+        text="👤 Мой профиль",
         callback_data="my_profile",
     )
     builder.button(
-        text="Настройки",
+        text="⚙️ Настройки",
         callback_data="settings",
     )
 
