@@ -7,6 +7,7 @@ from src.bot.handlers import (
     edit_user_router,
     my_profile_router,
     start_router,
+    shift_mode_ai_router
 )
 from src.core.settings import settings
 
@@ -18,3 +19,4 @@ dp.include_router(my_profile_router)
 dp.include_router(back_to_menu_router)
 dp.include_router(edit_user_router)
 dp.include_router(create_shift_router)
+dp.include_router(shift_mode_ai_router)

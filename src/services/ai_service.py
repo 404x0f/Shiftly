@@ -31,6 +31,7 @@ class AIService:
         self,
         image_bytes: bytes,
         staff_name: str,
+        current_month: int | None = None,
         content_type: str = "image/jpeg",
     ) -> str:
         image_base64 = base64.b64encode(
@@ -42,7 +43,7 @@ class AIService:
             messages=[
                 {
                     "role": "system",
-                    "content": SYSTEM_PROMPT.format(staff_name=staff_name),
+                    "content": SYSTEM_PROMPT.format(staff_name=staff_name, current_month=current_month),
                 },
                 {
                     "role": "user",
