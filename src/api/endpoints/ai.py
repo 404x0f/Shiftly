@@ -1,7 +1,5 @@
-from fastapi import APIRouter, File, UploadFile, Form
+from fastapi import APIRouter, File, Form, UploadFile
 
-from src.core.dependencies import SessionDep
-from src.schemas.shift import ShiftCreate
 from src.services.ai_service import ai_service
 
 router = APIRouter(
