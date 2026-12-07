@@ -2,7 +2,7 @@ from aiogram import F, Router
 from aiogram.types import CallbackQuery
 
 from src.bot.all_texts import BotTexts
-from src.bot.keyboards.mode_ai import get_ai_month_keyboard
+from src.bot.keyboards.mode_ai import get_ai_month_keyboard, get_ai_month_numbers
 
 router = Router()
 
@@ -18,7 +18,7 @@ async def shift_mode_ai(callback: CallbackQuery):
 async def shift_mode_ai_select_month(callback: CallbackQuery):
     await callback.message.edit_text(
         text=BotTexts.AI_SELECT_MONTH,
-        reply_markup=get_ai_month_keyboard(),
+        reply_markup=get_ai_month_numbers(),
     )
 
 @router.callback_query(F.data == "ai_continue_current_month")
